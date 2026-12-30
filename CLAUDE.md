@@ -23,7 +23,15 @@ URL pattern: `$GREEN_API_URL/waInstance$GREEN_API_INSTANCE/<method>/$GREEN_API_T
 - `sendMessage` (POST): `{"chatId": "...", "message": "..."}`.
 - `sendFileByUpload` (POST, multipart): `chatId`, `file`, `fileName`, `caption`.
 
-IDs end in `@c.us` for people and `@g.us` for groups. A contact can also have a `lid` (`...@lid`), and a direct chat can be split between the two: outgoing messages under `@c.us`, incoming ones under `@lid`. Read both and merge by `timestamp`.
+IDs end in `@c.us` for people and `@g.us` for groups. A contact can also have a `lid` (`...@lid`), so check that ID too if messages seem to be missing.
+
+### Known limitation: incoming messages
+
+Checked on 2026-12-30: `getChatHistory` returned only messages the user sent, in both a direct chat and a group. `lastIncomingMessages` (GET, `?minutes=N`) held only a small part of the incoming ones. `getSettings` showed `incomingWebhook: no`, which is the likely cause but is not proven.
+
+- If the messages the user asked about are missing, say so. Do not conclude that the other person wrote nothing.
+- Ask the user to paste them or attach screenshots.
+- Do not change instance settings without the user's approval.
 
 ### Rules
 
